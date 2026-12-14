@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /3d-test/
+
+Sitemap: https://krik-max.github.io/svoi-dom-v4/sitemap.xml
