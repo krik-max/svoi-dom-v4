@@ -217,6 +217,12 @@ header.scr{padding:10px 0}
  .cmp-us::before{content:"Свой Дом — ";color:var(--red);font-weight:600}
  .cmp-them::before{content:"Обычная бригада — ";color:var(--tx3);font-weight:600}
 }
+.realgrid{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.realph{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--s1);margin:0}
+.realph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--d)}
+.realph:hover img{transform:scale(1.04)}
+.realph figcaption{position:absolute;left:14px;bottom:14px;background:rgba(23,25,29,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream);font-size:12.5px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid rgba(245,243,238,.14)}
+@media(max-width:760px){.realgrid{grid-template-columns:1fr}}
 
 /* FOOTER */
 footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0 44px}
@@ -337,9 +343,9 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
       <a href="#raboti">Работы</a>
       <a href="#otzivy">Отзывы</a>
       <a href="#how">Как строим</a>
+      <a href="poselok/">Посёлок</a>
       <a href="https://krik-max.github.io/svoi-dom-kalkulyator/?src=nav">Смета онлайн</a>
       <a href="blog/">Блог</a>
-      <a href="#contacts">Контакты</a>
     </nav>
     <div class="nav-right">
       <a href="tel:+79322105258" class="nav-tel" aria-label="Позвонить +7 932 210-52-58"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>+7 932 210-52-58</span></a>
@@ -356,6 +362,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
   <a href="#otzivy">Отзывы</a>
   <a href="#how">Как строим</a>
   <a href="#ipoteka">Ипотека</a>
+  <a href="poselok/">Посёлок «Новая Никола»</a>
   <a href="https://krik-max.github.io/svoi-dom-kalkulyator/">Смета онлайн</a>
   <a href="blog/">Блог</a>
   <a href="#contacts">Контакты</a>
@@ -409,6 +416,19 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
     <div class="ui" data-anim><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#D13A20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.5-3 7.5-7 8.7-4-1.2-7-4.2-7-8.7V5.5z"/><path d="M9 11.5l2 2 4-4"/></g></svg></span><div class="utx"><b>5 лет гарантии</b><span>Документально на дом, с фотоотчётом по каждому этапу</span></div></div>
   </div>
 </div></div></div>
+
+<!-- РЕАЛЬНЫЕ ДОМА -->
+<section class="sec tight" id="real"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Снято на объекте</div>
+    <h2 data-anim>Дома, которые<br>мы построили</h2>
+    <p class="lead" data-anim>Реальные объекты «Свой Дом» в Тверской области — так они стоят на участке у леса. Проекты ниже адаптируем под ваш участок и бюджет.</p>
+  </div>
+  <div class="realgrid" data-anim>
+    <figure class="realph"><img src="images/real-house-1.jpg" alt="Одноэтажный дом с деревянным фасадом и фальцевой кровлей, построенный компанией «Свой Дом» в Тверской области" loading="lazy"><figcaption>Одноэтажный · планкен + фальц · Тверская область</figcaption></figure>
+    <figure class="realph"><img src="images/real-house-2.jpg" alt="Двухэтажный дом с панорамным остеклением в лесу, построенный компанией «Свой Дом»" loading="lazy"><figcaption>Двухэтажный · панорамное остекление · у леса</figcaption></figure>
+  </div>
+</div></section>
 
 <!-- PROJECTS -->
 <section class="sec tight" id="projects"><div class="wrap">
@@ -785,32 +805,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
   </div>
 </div></section>
 
-<!-- КП НОВАЯ НИКОЛА -->
-<section class="sec secA" id="nikola"><div class="wrap">
-  <div class="sec-head">
-    <div class="kicker" data-anim>Комплексная застройка</div>
-    <h2 data-anim>КП «Новая Никола»</h2>
-    <p class="sub" data-anim>Мы не только строим отдельные дома, но и целый посёлок. «Свой Дом» — генеральный застройщик коттеджного посёлка в 15 км от Твери.</p>
-  </div>
-  <div class="nkwrap">
-    <div class="nkfacts" data-anim>
-      <div class="nf"><b>71</b><span>домовладение на участках от 8 до 13 соток</span></div>
-      <div class="nf"><b>15 км</b><span>от города — экологичная локация, и вы дома</span></div>
-      <div class="nf"><b>Своё</b><span>газ, электричество, индивидуальная скважина и септик</span></div>
-      <div class="nf"><b>Закрыто</b><span>территория под шлагбаумом, асфальт до самого дома</span></div>
-      <div class="nf"><b>Рядом</b><span>магазин, пекарня, мойка, бани и зона отдыха вдоль ручья</span></div>
-    </div>
-    <div data-anim>
-      <div class="nktypes">
-        <div class="nt"><div class="ta">85 м²</div><div class="tl">одноэтажный + терраса 100 м²</div></div>
-        <div class="nt"><div class="ta">100 м²</div><div class="tl">одноэтажный + терраса 115 м²</div></div>
-        <div class="nt"><div class="ta">115 м²</div><div class="tl">одноэтажный + терраса 130 м²</div></div>
-      </div>
-      <p class="nkmore">Три типа одноэтажных домов в едином дизайн-коде: раздельные общественная и приватная зоны, высокий скатный потолок в кухне-гостиной, панорамные окна на участок. Фасад на выбор — штукатурка или облицовочный кирпич.</p>
-      <div style="margin-top:22px"><a href="tel:+79322105258" class="cta cta-line">Узнать о посёлке <span class="ar">→</span></a></div>
-    </div>
-  </div>
-</div></section>
+<!-- КП «Новая Никола» вынесено на отдельную страницу /poselok/ -->
 
 <!-- FAQ -->
 <section class="sec" id="faq"><div class="wrap">
