@@ -196,6 +196,27 @@ header.scr{padding:10px 0}
 .al b{display:block;font-family:var(--f-head);font-weight:600;font-size:17px;color:var(--cream);letter-spacing:-.01em;margin:12px 0 7px}
 .al span{font-size:13.5px;color:var(--tx2);line-height:1.5}
 @media(max-width:860px){.afterlead{grid-template-columns:1fr;gap:12px;max-width:580px}}
+.cmp{margin-top:50px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cmp-row{display:grid;grid-template-columns:.85fr 1.25fr 1.25fr}
+.cmp-row+.cmp-row{border-top:1px solid var(--line)}
+.cmp-row>div{padding:17px 22px;font-size:14px;line-height:1.46;color:var(--tx)}
+.cmp-row>div+div{border-left:1px solid var(--line)}
+.cmp-head>div{background:var(--s1);font-family:var(--f-head);font-weight:600;font-size:14px;letter-spacing:-.01em}
+.cmp-head .cmp-us{color:var(--red)}
+.cmp-head .cmp-them{color:var(--tx2)}
+.cmp-k{font-family:var(--f-head);font-weight:600;color:var(--cream);font-size:14.5px;display:flex;align-items:center;background:var(--s1)}
+.cmp-us b{color:var(--cream);font-weight:600}
+.cmp-them{color:var(--tx3)}
+@media(max-width:760px){
+ .cmp-row{grid-template-columns:1fr}
+ .cmp-row>div+div{border-left:none}
+ .cmp-head{display:none}
+ .cmp-k{border-top:1px solid var(--line);font-size:15px;padding-bottom:5px}
+ .cmp-row:first-of-type .cmp-k{border-top:none}
+ .cmp-us,.cmp-them{padding-top:5px;padding-bottom:5px}
+ .cmp-us::before{content:"Свой Дом — ";color:var(--red);font-weight:600}
+ .cmp-them::before{content:"Обычная бригада — ";color:var(--tx3);font-weight:600}
+}
 
 /* FOOTER */
 footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0 44px}
@@ -554,6 +575,52 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
         <li><b>Смету считаете сами</b> онлайн — цена видна до рубля ещё до звонка</li>
         <li>Поможем с <b>ипотекой</b>: от 5% для IT, семейная, маткапитал</li>
       </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ВЫБОР / сравнение -->
+<section class="sec tight" id="vybor"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Честно о выборе</div>
+    <h2 data-anim>Бригада подешевле &mdash;<br>или подрядчик, с которого есть спрос</h2>
+    <p class="lead" data-anim>Разница не в цене за квадрат, а в том, что будет, когда что-то пойдёт не по плану. Вот как это выглядит на деле.</p>
+  </div>
+  <div class="cmp" data-anim>
+    <div class="cmp-row cmp-head">
+      <div class="cmp-k">Что сравниваем</div>
+      <div class="cmp-us">Свой Дом</div>
+      <div class="cmp-them">Обычная бригада</div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-k">Цена</div>
+      <div class="cmp-us"><b>Зафиксирована в договоре</b> до рубля &mdash; не растёт по ходу стройки</div>
+      <div class="cmp-them">«Плюс-минус» на словах &mdash; и ползёт вверх к финалу</div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-k">Оплата</div>
+      <div class="cmp-us"><b>За принятый этап</b> &mdash; деньги под защитой банка, пока дом не готов</div>
+      <div class="cmp-them">Аванс вперёд &mdash; деньги уже у прораба в кармане</div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-k">Договор</div>
+      <div class="cmp-us"><b>Официальное ООО</b>, договор с ответственностью и реквизитами</div>
+      <div class="cmp-them">«По-свойски», без юрлица &mdash; и спросить не с кого</div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-k">Гарантия</div>
+      <div class="cmp-us"><b>5 лет письменно</b> &mdash; брак переделываем за свой счёт</div>
+      <div class="cmp-them">«Позвоните, если что» &mdash; а телефон уже не отвечает</div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-k">Кто на объекте</div>
+      <div class="cmp-us"><b>15 бригад в штате</b>, прораб на связи и фотоотчёт по этапам</div>
+      <div class="cmp-them">Случайные руки, набранные под один заказ</div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-k">Если пошло не так</div>
+      <div class="cmp-us"><b>Есть офис и юрлицо</b> &mdash; приедете, позвоните, напишете претензию</div>
+      <div class="cmp-them">Пропали после финального расчёта</div>
     </div>
   </div>
 </div></section>
