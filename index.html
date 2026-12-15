@@ -223,6 +223,14 @@ header.scr{padding:10px 0}
 .realph:hover img{transform:scale(1.04)}
 .realph figcaption{position:absolute;left:14px;bottom:14px;background:rgba(23,25,29,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream);font-size:12.5px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid rgba(245,243,238,.14)}
 @media(max-width:760px){.realgrid{grid-template-columns:1fr}}
+.lifegrid{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lifegrid figure{margin:0;border-radius:16px;overflow:hidden;background:var(--s1);position:relative}
+.lifegrid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--d)}
+.lifegrid figure:hover img{transform:scale(1.05)}
+.life-big{grid-column:1 / span 2;aspect-ratio:16/7}
+.lifegrid figure:not(.life-big){aspect-ratio:4/3}
+.lifecap{position:absolute;left:14px;bottom:14px;background:rgba(23,25,29,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream);font-size:12.5px;font-weight:500;padding:7px 13px;border-radius:999px;border:1px solid rgba(245,243,238,.14)}
+@media(max-width:760px){.lifegrid{grid-template-columns:1fr}.life-big{grid-column:auto;aspect-ratio:16/10}.lifegrid figure:not(.life-big){aspect-ratio:16/10}}
 
 /* FOOTER */
 footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0 44px}
@@ -820,6 +828,20 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
     <details><summary>Не затянете ли сроки?</summary><div class="fa">Срок прописываем в договоре. Коробку под крышу выводим за 60 дней, дом под ключ &mdash; за один сезон. Строим круглый год своими бригадами, поэтому не зависим от чужого графика и погоды.</div></details>
     <details><summary>Можно построить в ипотеку, если нет участка?</summary><div class="fa">Да. Аккредитованы в крупных банках, работаем с семейной ипотекой, маткапиталом и ставкой для IT. Нет участка &mdash; можем купить землю за свой счёт и построить дом в ипотеку. Поможем собрать документы и получить одобрение.</div></details>
     <details><summary>Из чего строите и почему вам можно доверять?</summary><div class="fa">Газоблок D500, кирпич или каркас &mdash; на выбор. Окна WHS, утепление, инженерия по проекту. 10 лет на рынке, больше 100 построенных домов в Твери, области и Подмосковье, собственная проектная студия и бригады в штате.</div></details>
+  </div>
+</div></section>
+
+<!-- ЖИЗНЬ В ДОМЕ -->
+<section class="sec tight" id="life"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Ради этого всё</div>
+    <h2 data-anim>Дом, в котором<br>хочется жить</h2>
+    <p class="lead" data-anim>Коробка, смета и этапы — это средство. Цель — вечера на террасе, тёплый свет из панорамных окон и дети на своём газоне.</p>
+  </div>
+  <div class="lifegrid" data-anim>
+    <figure class="life-big"><img src="images/life-lawn.jpg" alt="Дети и собака играют на газоне перед современным домом на закате" loading="lazy"><figcaption class="lifecap">Свой двор, свой газон</figcaption></figure>
+    <figure><img src="images/life-interior.jpg" alt="Тёплая гостиная с панорамными окнами, выходящими в зимний лес" loading="lazy"><figcaption class="lifecap">Свет и лес в окне</figcaption></figure>
+    <figure><img src="images/life-terrace.jpg" alt="Семья отдыхает вечером на террасе современного дома у леса" loading="lazy"><figcaption class="lifecap">Вечер на своей террасе</figcaption></figure>
   </div>
 </div></section>
 
