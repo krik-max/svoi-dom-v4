@@ -190,6 +190,12 @@ header.scr{padding:10px 0}
 .final h2{font-family:var(--f-head);font-weight:600;font-size:clamp(40px,6vw,84px);line-height:.98;letter-spacing:-.03em;max-width:16ch;color:var(--cream)}
 .final h2 .it{color:var(--red)}
 .final .lead{margin-top:24px;max-width:44ch}.final .cta-red{margin-top:36px;padding:15px 28px;font-size:16px}
+.afterlead{margin-top:42px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:920px}
+.al{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:22px 22px 24px;position:relative}
+.al .aln{font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--red);letter-spacing:.04em}
+.al b{display:block;font-family:var(--f-head);font-weight:600;font-size:17px;color:var(--cream);letter-spacing:-.01em;margin:12px 0 7px}
+.al span{font-size:13.5px;color:var(--tx2);line-height:1.5}
+@media(max-width:860px){.afterlead{grid-template-columns:1fr;gap:12px;max-width:580px}}
 
 /* FOOTER */
 footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0 44px}
@@ -760,6 +766,11 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
   <div class="kicker" data-anim>Свой Дом</div>
   <h2 data-anim>Начнём с вашего<br><span class="it">участка</span></h2>
   <p class="lead" data-anim>Посчитайте дом за 2 минуты или оставьте телефон &mdash; пришлём смету и ответим в удобном вам канале. Названивать и дожимать не будем.</p>
+  <div class="afterlead" data-anim>
+    <div class="al"><div class="aln">01</div><b>Напишем первыми</b><span>В тот же день &mdash; в WhatsApp или Telegram, как вам удобнее. Без звонка, если вы его не просили.</span></div>
+    <div class="al"><div class="aln">02</div><b>Посчитаем смету</b><span>По вашему участку и проекту &mdash; бесплатно. Пришлём разбор по пунктам: что входит и сколько стоит.</span></div>
+    <div class="al"><div class="aln">03</div><b>Решаете вы</b><span>Подходит &mdash; продолжаем. Нет &mdash; остаёмся на связи и не дожимаем. Честно.</span></div>
+  </div>
   <form class="leadform" id="leadform" data-src="главная · финальный блок" data-anim>
     <input type="text" name="name" placeholder="Как вас зовут" aria-label="Как вас зовут" autocomplete="name" required>
     <input type="tel" name="phone" placeholder="Телефон или @telegram" aria-label="Телефон или telegram" autocomplete="tel" required>
