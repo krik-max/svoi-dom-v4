@@ -225,6 +225,8 @@ img{display:block;max-width:100%}
   });
   var thumbs=[].slice.call(dock.children);
   document.getElementById('ctot').textContent=('0'+ROOMS.length).slice(-2);
+  // init caption for the first frame (varies per project)
+  ck.textContent=ROOMS[0].k;ch.textContent=ROOMS[0].h;cp.textContent=ROOMS[0].p;
 
   function go(n){
     n=(n+ROOMS.length)%ROOMS.length;
