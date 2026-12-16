@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подбор проекта дома за минуту · Свой Дом</title>
+<meta name="description" content="Ответьте на 5 вопросов — и мы подберём проект дома под вашу семью, бюджет и вкус из линейки компании «Свой Дом». С ценой, 3D-туром и расчётом.">
+<link rel="canonical" href="https://krik-max.github.io/svoi-dom-v4/podbor/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Свой Дом">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Подбор проекта дома за минуту — Свой Дом">
+<meta property="og:description" content="5 вопросов — и готова рекомендация проекта под вашу семью и бюджет: с ценой, 3D-туром и расчётом.">
+<meta property="og:url" content="https://krik-max.github.io/svoi-dom-v4/podbor/">
+<meta property="og:image" content="https://krik-max.github.io/svoi-dom-v4/images/proj-monako.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17191D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317191D'/%3E%3Cg stroke='%23D13A20' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M9 9l6 6M15 9l-6 6'/%3E%3Cpath d='M17 9l6 6M23 9l-6 6'/%3E%3Cpath d='M13 17l6 6M19 17l-6 6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17191D;--s1:#1E2126;--s2:#262A30;--s3:#2F343B;
+  --cream:#F5F3EE;
+  --tx:rgba(245,243,238,.93);--tx2:rgba(245,243,238,.68);--tx3:rgba(245,243,238,.6);
+  --line:rgba(245,243,238,.12);--line-soft:rgba(245,243,238,.07);
+  --red:#D13A20;--red-dk:#A62A14;
+  --d:cubic-bezier(.22,.61,.36,1);
+  --f-head:"Geologica",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:3px}
+body{background:var(--bg);color:var(--tx);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 55% at 18% 12%,rgba(209,58,32,.15),transparent 60%),
+             radial-gradient(60% 50% at 88% 90%,rgba(209,58,32,.08),transparent 60%),var(--bg)}
+.kicker{font-weight:600;font-size:12px;color:var(--red);letter-spacing:.09em;text-transform:uppercase}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--f-body);font-weight:600;font-size:14.5px;cursor:pointer;border:none;transition:.2s var(--d);white-space:nowrap}
+.cta-red{background:var(--red);color:var(--cream);padding:14px 24px;border-radius:999px;box-shadow:0 6px 20px rgba(209,58,32,.3)}
+.cta-red:hover{background:var(--red-dk)}
+.cta-ghost{background:transparent;color:var(--cream);padding:14px 24px;border-radius:999px;border:1px solid var(--line)}
+.cta-ghost:hover{border-color:var(--red);color:var(--red)}
+.cta .ar{transition:transform .2s var(--d)}.cta:hover .ar{transform:translateX(4px)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 20px}
+.nav{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px;padding:0 12px 0 22px;border-radius:999px;
+  background:rgba(23,25,29,.5);backdrop-filter:blur(16px) saturate(165%);-webkit-backdrop-filter:blur(16px) saturate(165%);border:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:9px;font-family:var(--f-head);font-weight:600;font-size:15.5px;color:var(--cream)}
+.back .ar{color:var(--red);transition:transform .2s var(--d)}.back:hover .ar{transform:translateX(-4px)}
+.nav-tel{font-weight:600;font-size:14px;color:var(--cream)}.nav-tel:hover{color:var(--red)}
+@media(max-width:560px){.nav-tel{display:none}}
+
+/* shell */
+.shell{max-width:720px;margin:0 auto;padding:118px 22px 60px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+
+/* progress */
+.prog{display:flex;gap:6px;margin-bottom:34px}
+.prog i{flex:1;height:4px;border-radius:999px;background:var(--line);transition:background .3s var(--d)}
+.prog i.on{background:var(--red)}
+
+/* intro */
+.qkick{margin-bottom:14px}
+.intro h1{font-family:var(--f-head);font-weight:600;font-size:clamp(32px,5.6vw,54px);line-height:1.02;letter-spacing:-.03em;color:var(--cream);max-width:15ch}
+.intro p{margin-top:20px;font-size:clamp(16px,1.7vw,19px);color:var(--tx2);max-width:48ch;line-height:1.55}
+.intro .meta{margin-top:14px;font-size:13.5px;color:var(--tx3)}
+.intro .start{margin-top:34px}
+
+/* question */
+.qnum{font-weight:600;font-size:13px;color:var(--tx3);margin-bottom:12px}
+.qh{font-family:var(--f-head);font-weight:600;font-size:clamp(24px,3.6vw,38px);line-height:1.08;letter-spacing:-.02em;color:var(--cream);margin-bottom:26px;max-width:18ch}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{text-align:left;width:100%;background:var(--s1);border:1px solid var(--line);border-radius:15px;padding:19px 22px;color:var(--cream);font-family:var(--f-body);font-size:16.5px;font-weight:500;cursor:pointer;transition:.18s var(--d);display:flex;align-items:center;gap:14px}
+.opt:hover{border-color:var(--red);background:var(--s2);transform:translateY(-1px)}
+.opt .dot{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--tx3);transition:.18s var(--d)}
+.opt:hover .dot{border-color:var(--red)}
+.opt small{display:block;font-weight:400;font-size:13.5px;color:var(--tx3);margin-top:2px}
+.qback{margin-top:24px;background:none;border:none;color:var(--tx3);font-family:var(--f-body);font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.qback:hover{color:var(--cream)}
+
+/* result */
+.rkick{margin-bottom:12px}
+.rhead{font-family:var(--f-head);font-weight:600;font-size:clamp(14px,1.6vw,15px);color:var(--tx2);margin-bottom:18px}
+.rcard{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--s1)}
+.rimg{position:relative;aspect-ratio:16/10;overflow:hidden}
+.rimg img{width:100%;height:100%;object-fit:cover}
+.rimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,25,29,.82),transparent 52%)}
+.rimg .rbadge{position:absolute;top:14px;left:14px;z-index:2;font-size:11px;font-weight:600;color:var(--tx2);background:rgba(23,25,29,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.rimg .rname{position:absolute;left:22px;bottom:16px;z-index:2}
+.rimg .rname h2{font-family:var(--f-head);font-weight:600;font-size:clamp(28px,4.4vw,42px);color:var(--cream);letter-spacing:-.02em;line-height:1}
+.rimg .rname .spec{margin-top:6px;font-size:14px;color:rgba(245,243,238,.82)}
+.rbody{padding:24px}
+.rprice{font-family:var(--f-head);font-weight:600;font-size:24px;color:var(--cream)}
+.rprice small{font-weight:400;font-size:13px;color:var(--tx3);display:block;margin-top:3px}
+.rwhy{margin-top:18px;font-size:15px;color:var(--tx2);line-height:1.6}
+.rwhy b{color:var(--cream);font-weight:600}
+.racts{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.racts .cta{flex:1 1 auto}
+.rsecond{margin-top:18px;font-size:14px;color:var(--tx3)}
+.rsecond a{color:var(--tx2);border-bottom:1px solid var(--line)}.rsecond a:hover{color:var(--red);border-color:var(--red)}
+.rrestart{margin-top:22px;background:none;border:none;color:var(--tx3);font-family:var(--f-body);font-size:14px;cursor:pointer}
+.rrestart:hover{color:var(--cream)}
+.rnote{margin-top:22px;font-size:12.5px;color:var(--tx3);line-height:1.5;border-top:1px solid var(--line-soft);padding-top:16px}
+
+.fade{animation:fade .35s var(--d)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="../" class="back"><span class="ar">←</span> Свой Дом</a>
+    <a href="tel:+79322105258" class="nav-tel">+7 932 210-52-58</a>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="prog" id="prog" hidden><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="stage"></div>
+</main>
+
+<script>
+(function(){
+  var PROJECTS={
+    monako:{name:"Монако",area:127,floors:2,price:"от 8,26 млн ₽",style:"Натуральный камень и тёплое дерево",
+      why:"Просторный двухэтажный дом представительского уровня: камень и дерево в фасаде, большие окна, крытая терраса. Для тех, кому важен статус и запас площади."},
+    pollen:{name:"Поллен",area:109,floors:2,price:"от 6,96 млн ₽",style:"Светлая классика с тёмными окнами",
+      why:"Светлый двухэтажный дом в спокойной классике: аккуратный фасад, портик, продуманные спальни наверху. Баланс простора и адекватного бюджета."},
+    sdk1:{name:"СДК-1",area:118,floors:2,price:"от 6,15 млн ₽",style:"Барнхаус, дерево и чёрный металл",
+      why:"Современный двухэтажный барнхаус: много воздуха и света, выгодная цена за площадь. Для семьи, которой нужны два этажа без переплаты."},
+    sdk3:{name:"СДК-3",area:106,floors:1,price:"от 6,89 млн ₽",style:"Одноэтажный барнхаус",
+      why:"Просторный одноэтажный барнхаус — вся семья на одном уровне, без лестниц. Модный фасад, большие окна, удобно для детей и старшего поколения."},
+    versal:{name:"Версаль",area:101,floors:1,price:"от 6,57 млн ₽",style:"Белая штукатурка и дерево",
+      why:"Светлый одноэтажный дом со стильным фасадом и террасой. Комфортная площадь на семью из 3–4 человек, всё на одном этаже."},
+    leman:{name:"Леман",area:95,floors:1,price:"от 5,99 млн ₽",style:"Компактная штукатурка",
+      why:"Компактный одноэтажный дом со всем необходимым и честным ценником. Отличный старт для семьи, которая хочет заехать быстрее."},
+    sdk2:{name:"СДК-2",area:63,floors:1,price:"от 4,10 млн ₽",style:"Компактный барн",
+      why:"Самый доступный дом линейки: одноэтажный барн на 63 м². Для небольшой семьи, дачи у города или первого дома без ипотечной кабалы."}
+  };
+
+  var Q=[
+    {q:"Сколько человек будет жить в доме?",n:"Вопрос 1 из 5",o:[
+      {t:"2–3 человека",s:"Небольшая семья или пара",w:{leman:2,versal:2,sdk2:2,sdk3:1}},
+      {t:"4 человека",s:"Классическая семья с детьми",w:{sdk3:2,versal:1,pollen:1,sdk1:1,monako:1}},
+      {t:"5 и больше",s:"Большая семья, нужен запас площади",w:{monako:2,sdk1:2,pollen:2}}
+    ]},
+    {q:"Сколько этажей вам ближе?",n:"Вопрос 2 из 5",o:[
+      {t:"Один этаж",s:"Всё на одном уровне, без лестниц",w:{sdk3:3,versal:3,leman:3,sdk2:2}},
+      {t:"Два этажа",s:"Компактнее по участку, спальни наверху",w:{monako:3,pollen:3,sdk1:3}},
+      {t:"Пока не решил",s:"Открыт к обоим вариантам",w:{}}
+    ]},
+    {q:"На какой бюджет ориентируетесь?",n:"Вопрос 3 из 5",o:[
+      {t:"До 5 млн ₽",s:"Нужен максимально доступный вариант",w:{sdk2:3,leman:1}},
+      {t:"5–7 млн ₽",s:"Оптимальная середина",w:{leman:2,sdk1:2,versal:2,sdk3:2,pollen:1}},
+      {t:"7–9 млн ₽",s:"Готов вложиться в простор",w:{pollen:2,monako:1,sdk3:1}},
+      {t:"От 9 млн ₽",s:"Бюджет не главное, важен результат",w:{monako:3,pollen:1}}
+    ]},
+    {q:"Что для вас важнее?",n:"Вопрос 4 из 5",o:[
+      {t:"Компактно и быстрее заехать",s:"Без лишних метров и переплат",w:{sdk2:2,leman:2,versal:1}},
+      {t:"Простор и статус",s:"Большой дом, который впечатляет",w:{monako:3,pollen:2,sdk1:1}},
+      {t:"Золотая середина",s:"Разумный баланс площади и цены",w:{sdk3:2,sdk1:2,versal:1,pollen:1}}
+    ]},
+    {q:"Какой фасад нравится больше?",n:"Вопрос 5 из 5",o:[
+      {t:"Тёплое дерево, барнхаус",s:"Современно, модно, атмосферно",w:{sdk1:3,sdk3:3,sdk2:2}},
+      {t:"Камень и дерево",s:"Солидно и дорого",w:{monako:3}},
+      {t:"Светлая классика, штукатурка",s:"Спокойно и на годы",w:{versal:3,leman:3,pollen:2}},
+      {t:"Без разницы — важнее планировка",s:"Фасад вторичен",w:{}}
+    ]}
+  ];
+
+  var stage=document.getElementById('stage'),prog=document.getElementById('prog');
+  var step=-1, answers=[];
+
+  function setProg(){
+    if(step<0){prog.hidden=true;return;}
+    prog.hidden=false;
+    [].forEach.call(prog.children,function(el,i){el.className=i<=step?'on':'';});
+  }
+
+  function intro(){
+    step=-1;answers=[];setProg();
+    stage.className='fade';
+    stage.innerHTML=''+
+      '<div class="intro">'+
+      '<div class="kicker qkick">Подбор за минуту</div>'+
+      '<h1>Какой дом подойдёт именно вам?</h1>'+
+      '<p>5 коротких вопросов — и мы подберём проект под вашу семью, бюджет и вкус. Сразу с ценой, 3D-туром и расчётом.</p>'+
+      '<p class="meta">Без регистрации. Контакты — только если захотите, чтобы мы посчитали смету.</p>'+
+      '<div class="start"><button class="cta cta-red" id="go">Подобрать дом <span class="ar">→</span></button></div>'+
+      '</div>';
+    document.getElementById('go').onclick=function(){step=0;render();};
+  }
+
+  function render(){
+    setProg();
+    var cur=Q[step];
+    stage.className='';void stage.offsetWidth;stage.className='fade';
+    var html='<div class="qnum">'+cur.n+'</div><div class="qh">'+cur.q+'</div><div class="opts">';
+    cur.o.forEach(function(op,i){
+      var sel=answers[step]===i?' aria-pressed="true"':'';
+      html+='<button class="opt" data-i="'+i+'"'+sel+'><span class="dot"></span><span><span>'+op.t+'</span>'+(op.s?'<small>'+op.s+'</small>':'')+'</span></button>';
+    });
+    html+='</div>';
+    if(step>0)html+='<button class="qback" id="back">← Назад</button>';
+    stage.innerHTML=html;
+    [].forEach.call(stage.querySelectorAll('.opt'),function(b){
+      b.onclick=function(){
+        answers[step]=+b.dataset.i;
+        if(step<Q.length-1){step++;render();}else{result();}
+      };
+    });
+    var bk=document.getElementById('back');
+    if(bk)bk.onclick=function(){step--;render();};
+  }
+
+  function rank(){
+    var scores={};
+    Object.keys(PROJECTS).forEach(function(k){scores[k]=0;});
+    answers.forEach(function(ai,qi){
+      if(ai==null||!Q[qi])return;
+      var w=Q[qi].o[ai].w||{};
+      Object.keys(w).forEach(function(k){if(scores[k]!=null)scores[k]+=w[k];});
+    });
+    return Object.keys(PROJECTS).sort(function(a,b){
+      if(scores[b]!==scores[a])return scores[b]-scores[a];
+      return PROJECTS[a].area-PROJECTS[b].area; // тай-брейк: меньший дом
+    });
+  }
+
+  function result(){
+    step=Q.length-1;setProg();
+    var r=rank(),topK=r[0],secK=r[1],top=PROJECTS[topK],sec=PROJECTS[secK];
+    var calc='https://krik-max.github.io/svoi-dom-kalkulyator/?src=podbor-'+topK;
+    stage.className='';void stage.offsetWidth;stage.className='fade';
+    stage.innerHTML=''+
+      '<div class="kicker rkick">Готово</div>'+
+      '<div class="rhead">На основе ваших ответов больше всего подходит:</div>'+
+      '<div class="rcard">'+
+        '<div class="rimg"><img src="../images/proj-'+topK+'.jpg" alt="Проект дома «'+top.name+'»">'+
+          '<span class="rbadge">Визуализация проекта</span>'+
+          '<div class="rname"><h2>'+top.name+'</h2><div class="spec">'+top.area+' м² · '+(top.floors===1?'1 этаж':'2 этажа')+' · '+top.style+'</div></div>'+
+        '</div>'+
+        '<div class="rbody">'+
+          '<div class="rprice">'+top.price+'<small>Точная цена — в калькуляторе под вашу комплектацию и участок</small></div>'+
+          '<div class="rwhy">'+top.why+'</div>'+
+          '<div class="racts">'+
+            '<a class="cta cta-red" href="'+calc+'">Рассчитать точную цену <span class="ar">→</span></a>'+
+            '<a class="cta cta-ghost" href="../tour/?p='+topK+'">Смотреть 3D-тур</a>'+
+          '</div>'+
+          '<div class="rsecond">Также присмотритесь к <a href="../proekty/'+secK+'/">«'+sec.name+'»</a> — '+sec.area+' м², '+sec.price+'.</div>'+
+          '<button class="rrestart" id="restart">↻ Пройти заново</button>'+
+          '<div class="rnote">Изображения — визуализация проекта в стиле наших домов, а не фото готового объекта. Подбор носит рекомендательный характер: финальный проект и цену согласуем индивидуально.</div>'+
+        '</div>'+
+      '</div>';
+    document.getElementById('restart').onclick=intro;
+  }
+
+  intro();
+})();
+</script>
+</body>
+</html>
