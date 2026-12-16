@@ -24,7 +24,10 @@
       '#cookiebar .cb-b-red{background:#D13A20;border-color:#D13A20}#cookiebar .cb-b-red:hover{background:#A62A14}'+
       '.consent-ph{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:160px;padding:24px;font-family:Onest,system-ui,sans-serif;font-size:13.5px;line-height:1.5;color:rgba(245,243,238,.6);background:#1E2126;border:1px dashed rgba(245,243,238,.16);border-radius:14px}'+
       '.consent-ph a{color:#D13A20;cursor:pointer}'+
-      '@media(max-width:560px){#cookiebar .cb-in{flex-direction:column;align-items:stretch}#cookiebar .cb-btns{display:grid;grid-template-columns:1fr 1fr}#cookiebar .cb-b{width:100%;text-align:center}}';
+      '@media(max-width:560px){#cookiebar .cb-in{flex-direction:column;align-items:stretch}#cookiebar .cb-btns{display:grid;grid-template-columns:1fr 1fr}#cookiebar .cb-b{width:100%;text-align:center}}'+
+      /* на страницах с нижней моб-панелью (.mobar) поднимаем баннер над ней */
+      '@media(max-width:680px){#cookiebar.cb-hasbar{padding-bottom:calc(14px + 68px + env(safe-area-inset-bottom))}}'+
+      'body:has(.mobar) #cookiebar{padding-bottom:14px}@media(max-width:680px){body:has(.mobar) #cookiebar{padding-bottom:calc(14px + 68px + env(safe-area-inset-bottom))}}';
     document.head.appendChild(s);
   }
 
@@ -61,6 +64,7 @@
   function banner(){
     injectCSS();
     var b=document.createElement('div');b.id='cookiebar';
+    if(document.querySelector('.mobar'))b.className='cb-hasbar';
     b.setAttribute('role','region');b.setAttribute('aria-label','Согласие на cookie');
     b.innerHTML='<div class="cb-in">'+
       '<p>Мы используем файлы cookie для работы сайта и, с вашего согласия, — для аналитики (Яндекс.Метрика) и интерактивной карты. Подробнее в <a href="'+POLICY+'">Политике конфиденциальности</a>.</p>'+
