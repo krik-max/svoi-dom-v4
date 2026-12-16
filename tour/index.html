@@ -131,6 +131,10 @@ body.hubmode .badge{display:none}
 .hcard .hc-spec{font-size:13px;color:var(--tx2)}
 .hcard .hc-go{display:inline-flex;align-items:center;gap:8px;margin-top:13px;font-weight:600;font-size:13.5px;color:var(--cream);background:rgba(209,58,32,.92);padding:9px 15px;border-radius:999px;transition:.2s var(--d)}
 .hcard:hover .hc-go{background:var(--red)}
+.hubnote{display:flex;gap:13px;align-items:flex-start;margin:0 0 30px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:12px;background:var(--s1);max-width:880px}
+.hubnote .hn-ic{flex:0 0 auto;color:var(--red);font-size:17px;line-height:1.5}
+.hubnote p{font-size:13.5px;color:var(--tx2);line-height:1.55}
+.hubnote b{color:var(--tx);font-weight:600}
 
 @media(max-width:720px){
   .thead .ttl{display:none}
@@ -157,14 +161,18 @@ body.hubmode .badge{display:none}
     <span>Свой Дом</span>
   </a>
   <span class="ttl">Тур по дому</span>
-  <span class="badge" title="Это 3D-визуализация проекта в стиле наших домов, а не фото готового объекта"><span class="dot"></span>Визуализация проекта</span>
+  <span class="badge" title="Концепт-визуализация: передаёт отделку и атмосферу, но может не совпадать с точной геометрией дома. Под ваш проект делаем отдельную точную визуализацию."><span class="dot"></span>Концепт-визуализация</span>
 </header>
 
 <main class="hubwrap" id="hub" hidden>
   <div class="hubhead">
     <div class="kicker">3D-туры по домам</div>
     <h1>Пройдите по каждому дому<br>ещё до стройки</h1>
-    <p class="hublead">Выберите проект и прогуляйтесь по комнатам: фасад, гостиная, спальни, санузел, терраса. Виды — визуализация проекта в стиле наших домов, а не фото готового объекта.</p>
+    <p class="hublead">Выберите проект и прогуляйтесь по комнатам: фасад, гостиная, кухня, спальни, санузел, терраса.</p>
+  </div>
+  <div class="hubnote">
+    <span class="hn-ic" aria-hidden="true">ⓘ</span>
+    <p>Это <b>концепт-визуализации</b> — образы от нашего маркетолога и дизайнера. Они передают атмосферу, свет и&nbsp;отделку, но&nbsp;могут не&nbsp;совпадать с&nbsp;точной геометрией и&nbsp;планировкой здания. Под ваш будущий дом визуализацию мы делаем отдельно и&nbsp;точно — под вашу планировку и&nbsp;участок.</p>
   </div>
   <div class="hubgrid" id="hubgrid"></div>
 </main>
@@ -189,7 +197,7 @@ body.hubmode .badge{display:none}
 <nav class="dock" aria-label="Выбор вида">
   <div class="dockrow" id="dock"></div>
   <div class="hint">
-    <small>3D-визуализация проекта в стиле наших домов под Тверью. Виды — концепт, а не фото готового объекта.</small>
+    <small>Концепт-визуализация от&nbsp;нашего дизайнера: передаёт атмосферу, свет и&nbsp;отделку, но&nbsp;может не&nbsp;совпадать с&nbsp;точной геометрией и&nbsp;планировкой дома. Под ваш проект визуализацию делаем отдельно и&nbsp;точно.</small>
     <span class="keys"><kbd>←</kbd><kbd>→</kbd> переключение · свайп на телефоне</span>
   </div>
 </nav>
@@ -305,7 +313,7 @@ body.hubmode .badge{display:none}
       var a=document.createElement('a');
       a.className='hcard'; a.href='./?p='+slug; a.setAttribute('aria-label','Открыть 3D-тур: '+m.name);
       a.innerHTML='<img src="../images/tour/'+PP.rooms[0].f+'.jpg" alt="'+m.name+' — 3D-тур" loading="lazy">'+
-        '<span class="vlabel">Визуализация проекта</span>'+
+        '<span class="vlabel">Концепт</span>'+
         '<div class="hc-in"><h3>'+m.name+'</h3><div class="hc-spec">'+m.specs+'</div>'+
         '<span class="hc-go">▶ Пройти тур · '+PP.rooms.length+' видов</span></div>';
       grid.appendChild(a);
