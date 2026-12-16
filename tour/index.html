@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-тур по дому — Свой Дом</title>
+<meta name="description" content="Интерактивная визуализация современного дома от компании «Свой Дом»: фасад, гостиная, спальня, санузел, терраса. Виды — концепт проекта в стиле наших домов под Тверью.">
+<link rel="canonical" href="https://krik-max.github.io/svoi-dom-v4/tour/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Свой Дом">
+<meta property="og:title" content="3D-тур по дому — Свой Дом">
+<meta property="og:description" content="Интерактивная визуализация современного дома: фасад, гостиная, спальня, санузел, терраса.">
+<meta property="og:url" content="https://krik-max.github.io/svoi-dom-v4/tour/">
+<meta property="og:image" content="https://krik-max.github.io/svoi-dom-v4/images/tour/01_exterior.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://krik-max.github.io/svoi-dom-v4/images/tour/01_exterior.jpg">
+<meta name="theme-color" content="#17191D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317191D'/%3E%3Cg stroke='%23D13A20' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M9 9l6 6M15 9l-6 6'/%3E%3Cpath d='M17 9l6 6M23 9l-6 6'/%3E%3Cpath d='M13 17l6 6M19 17l-6 6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="image" href="../images/tour/01_exterior.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17191D;--s1:#1E2126;--s2:#262A30;
+  --cream:#F5F3EE;
+  --tx:rgba(245,243,238,.94);--tx2:rgba(245,243,238,.66);--tx3:rgba(245,243,238,.52);
+  --line:rgba(245,243,238,.14);
+  --red:#D13A20;--red-dk:#A62A14;
+  --d:cubic-bezier(.22,.61,.36,1);
+  --f-head:"Geologica",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+body{background:var(--bg);color:var(--tx);font-family:var(--f-body);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;overflow:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ── header ── */
+.thead{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 22px;background:rgba(23,25,29,.72);backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid var(--line);z-index:5}
+.back{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:14.5px;color:var(--tx);
+  padding:8px 4px;transition:color .2s var(--d)}
+.back:hover{color:var(--red)}
+.back .lg{display:inline-flex;gap:0}
+.thead .ttl{font-family:var(--f-head);font-weight:600;font-size:15px;letter-spacing:.01em;
+  position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--tx2);
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--red);flex:0 0 auto}
+
+/* ── stage ── */
+.stage{position:relative;flex:1 1 auto;overflow:hidden;background:#0d0e11;touch-action:pan-y}
+.stage .slide{position:absolute;inset:0;opacity:0;transition:opacity .85s var(--d);will-change:opacity}
+.stage .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);will-change:transform}
+.stage .slide.on{opacity:1;z-index:1}
+.stage .slide.on img{animation:kb 16s linear forwards}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.12)}}
+.stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(to top,rgba(13,14,17,.72) 0%,rgba(13,14,17,.18) 26%,transparent 46%),
+             linear-gradient(to bottom,rgba(13,14,17,.42) 0%,transparent 22%)}
+
+.counter{position:absolute;top:18px;left:22px;z-index:4;font-family:var(--f-head);font-weight:500;
+  font-size:13px;letter-spacing:.14em;color:var(--tx);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.counter b{color:var(--red);font-weight:700}
+
+.cap{position:absolute;left:24px;bottom:22px;z-index:4;max-width:min(560px,80%)}
+.cap .ck{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--red);
+  text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.cap h2{font-family:var(--f-head);font-weight:600;font-size:clamp(24px,3.6vw,38px);line-height:1.08;
+  margin:7px 0 6px;text-shadow:0 2px 20px rgba(0,0,0,.55)}
+.cap p{font-size:14.5px;color:var(--tx);line-height:1.5;text-shadow:0 1px 12px rgba(0,0,0,.65)}
+
+/* arrows */
+.nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(23,25,29,.5);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);color:var(--cream);font-size:22px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:.2s var(--d)}
+.nav:hover{background:var(--red);border-color:var(--red);transform:translateY(-50%) scale(1.06)}
+.nav.prev{left:20px}.nav.next{right:20px}
+
+/* CTA pill */
+.tourcta{position:absolute;right:22px;bottom:22px;z-index:4;display:inline-flex;align-items:center;gap:9px;
+  background:var(--red);color:var(--cream);font-weight:600;font-size:14px;padding:12px 20px;border-radius:999px;
+  box-shadow:0 8px 26px rgba(209,58,32,.38);transition:.2s var(--d)}
+.tourcta:hover{background:var(--red-dk);transform:translateY(-2px)}
+.tourcta .ar{transition:transform .2s var(--d)}.tourcta:hover .ar{transform:translateX(4px)}
+
+/* ── dock ── */
+.dock{flex:0 0 auto;background:rgba(23,25,29,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-top:1px solid var(--line);padding:12px 18px}
+.dockrow{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.dockrow::-webkit-scrollbar{display:none}
+.thumb{flex:0 0 auto;width:132px;cursor:pointer;border-radius:11px;overflow:hidden;position:relative;
+  border:2px solid transparent;transition:.22s var(--d);background:var(--s1)}
+.thumb img{width:100%;height:74px;object-fit:cover;opacity:.56;transition:opacity .22s var(--d)}
+.thumb .tl{position:absolute;left:0;right:0;bottom:0;padding:5px 9px;font-size:11.5px;font-weight:600;
+  color:var(--cream);background:linear-gradient(to top,rgba(13,14,17,.9),transparent);text-align:left}
+.thumb:hover img{opacity:.82}
+.thumb.on{border-color:var(--red)}
+.thumb.on img{opacity:1}
+.hint{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding:0 2px}
+.hint small{font-size:11.5px;color:var(--tx3);line-height:1.4}
+.hint .keys{font-size:11.5px;color:var(--tx3);white-space:nowrap}
+.hint .keys kbd{font-family:var(--f-head);font-size:11px;border:1px solid var(--line);border-radius:5px;
+  padding:1px 6px;color:var(--tx2);margin:0 1px}
+
+@media(max-width:720px){
+  .thead .ttl{display:none}
+  .badge{font-size:11px;padding:5px 10px}
+  .nav{width:42px;height:42px;font-size:18px}
+  .nav.prev{left:12px}.nav.next{right:12px}
+  .cap{left:16px;bottom:16px;max-width:88%}
+  .tourcta{right:14px;bottom:14px;padding:10px 15px;font-size:13px}
+  .counter{left:16px;top:14px}
+  .thumb{width:112px}.thumb img{height:62px}
+  .hint .keys{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .stage .slide.on img{animation:none;transform:scale(1.04)}
+  .stage .slide{transition:opacity .25s ease}
+}
+</style>
+</head>
+<body>
+
+<header class="thead">
+  <a class="back" href="../">
+    <span style="font-size:18px">←</span>
+    <span>Свой Дом</span>
+  </a>
+  <span class="ttl">Тур по дому</span>
+  <span class="badge" title="Это 3D-визуализация проекта в стиле наших домов, а не фото готового объекта"><span class="dot"></span>Визуализация проекта</span>
+</header>
+
+<section class="stage" id="stage" aria-roledescription="галерея" aria-label="Тур по дому">
+  <div class="slide on"><img src="../images/tour/01_exterior.jpg" alt="Фасад современного дома в коттеджном посёлке на закате" fetchpriority="high"></div>
+  <div class="slide"><img src="../images/tour/02_living.jpg" alt="Гостиная-кухня с панорамным остеклением и камином" loading="lazy"></div>
+  <div class="slide"><img src="../images/tour/03_bedroom.jpg" alt="Спальня с панорамным окном и видом на посёлок" loading="lazy"></div>
+  <div class="slide"><img src="../images/tour/04_bathroom.jpg" alt="Санузел с окном в пол и отдельностоящей ванной" loading="lazy"></div>
+  <div class="slide"><img src="../images/tour/05_terrace.jpg" alt="Терраса с видом на посёлок и город на закате" loading="lazy"></div>
+
+  <div class="counter"><b id="cnum">01</b> / 05</div>
+
+  <button class="nav prev" id="prev" aria-label="Предыдущий вид">‹</button>
+  <button class="nav next" id="next" aria-label="Следующий вид">›</button>
+
+  <div class="cap" id="cap" aria-live="polite">
+    <div class="ck" id="ck">Снаружи</div>
+    <h2 id="ch">Фасад в посёлке</h2>
+    <p id="cp">Тёмный планкен, панорамное остекление и тёплый свет из окон на закате.</p>
+  </div>
+
+  <a class="tourcta" href="https://krik-max.github.io/svoi-dom-kalkulyator/?src=tour">Рассчитать такой дом <span class="ar">→</span></a>
+</section>
+
+<nav class="dock" aria-label="Выбор вида">
+  <div class="dockrow" id="dock"></div>
+  <div class="hint">
+    <small>3D-визуализация проекта в стиле наших домов под Тверью. Виды — концепт, а не фото готового объекта.</small>
+    <span class="keys"><kbd>←</kbd><kbd>→</kbd> переключение · свайп на телефоне</span>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var ROOMS=[
+    {k:"Снаружи",   h:"Фасад в посёлке",      p:"Тёмный планкен, панорамное остекление и тёплый свет из окон на закате.", t:"Фасад"},
+    {k:"Первый этаж",h:"Гостиная-кухня",       p:"Единое пространство с камином, дубовый пол и панорама с видом на посёлок.", t:"Гостиная"},
+    {k:"Второй этаж",h:"Спальня",              p:"Окно в пол с видом на крыши посёлка и город на горизонте.", t:"Спальня"},
+    {k:"Второй этаж",h:"Санузел",              p:"Камень, окно в пол и отдельностоящая ванна с видом на тишину.", t:"Санузел"},
+    {k:"Снаружи",   h:"Терраса",              p:"Вечер на своей террасе: посёлок, купола города вдали и первый снег.", t:"Терраса"}
+  ];
+  var IMG=["01_exterior","02_living","03_bedroom","04_bathroom","05_terrace"];
+  var slides=[].slice.call(document.querySelectorAll('.stage .slide'));
+  var cnum=document.getElementById('cnum'),ck=document.getElementById('ck'),
+      ch=document.getElementById('ch'),cp=document.getElementById('cp'),cap=document.getElementById('cap');
+  var dock=document.getElementById('dock');
+  var i=0;
+
+  // build dock
+  ROOMS.forEach(function(r,n){
+    var b=document.createElement('button');
+    b.className='thumb'+(n===0?' on':'');
+    b.setAttribute('aria-label','Вид: '+r.t);
+    b.innerHTML='<img src="../images/tour/'+IMG[n]+'.jpg" alt="" loading="lazy"><span class="tl">'+r.t+'</span>';
+    b.addEventListener('click',function(){go(n)});
+    dock.appendChild(b);
+  });
+  var thumbs=[].slice.call(dock.children);
+
+  function go(n){
+    n=(n+ROOMS.length)%ROOMS.length;
+    if(n===i)return;
+    slides[i].classList.remove('on');
+    thumbs[i].classList.remove('on');
+    i=n;
+    var s=slides[i];
+    // restart ken-burns
+    s.classList.add('on');
+    var im=s.querySelector('img');im.style.animation='none';void im.offsetWidth;im.style.animation='';
+    thumbs[i].classList.add('on');
+    thumbs[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+    var r=ROOMS[i];
+    cap.style.opacity=0;
+    setTimeout(function(){
+      cnum.textContent=('0'+(i+1)).slice(-2);
+      ck.textContent=r.k;ch.textContent=r.h;cp.textContent=r.p;
+      cap.style.opacity=1;
+    },160);
+  }
+  cap.style.transition='opacity .35s '+ 'cubic-bezier(.22,.61,.36,1)';
+
+  document.getElementById('next').addEventListener('click',function(){go(i+1)});
+  document.getElementById('prev').addEventListener('click',function(){go(i-1)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')go(i+1);
+    else if(e.key==='ArrowLeft')go(i-1);
+  });
+
+  // swipe
+  var sx=0,sy=0,sw=false;
+  var stage=document.getElementById('stage');
+  stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;sw=true},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(!sw)return;sw=false;
+    var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)){go(dx<0?i+1:i-1)}
+  },{passive:true});
+
+  // preload all
+  IMG.forEach(function(n){var im=new Image();im.src='../images/tour/'+n+'.jpg'});
+})();
+</script>
+</body>
+</html>
