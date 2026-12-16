@@ -26,8 +26,8 @@
       '.consent-ph a{color:#D13A20;cursor:pointer}'+
       '@media(max-width:560px){#cookiebar .cb-in{flex-direction:column;align-items:stretch}#cookiebar .cb-btns{display:grid;grid-template-columns:1fr 1fr}#cookiebar .cb-b{width:100%;text-align:center}}'+
       /* на страницах с нижней моб-панелью (.mobar) поднимаем баннер над ней */
-      '@media(max-width:680px){#cookiebar.cb-hasbar{padding-bottom:calc(14px + 68px + env(safe-area-inset-bottom))}}'+
-      'body:has(.mobar) #cookiebar{padding-bottom:14px}@media(max-width:680px){body:has(.mobar) #cookiebar{padding-bottom:calc(14px + 68px + env(safe-area-inset-bottom))}}';
+      '@media(max-width:680px){#cookiebar.cb-hasbar{padding-bottom:calc(14px + 78px + env(safe-area-inset-bottom))}}'+
+      '@media(max-width:680px){body:has(.mobar) #cookiebar{padding-bottom:calc(14px + 78px + env(safe-area-inset-bottom))}}';
     document.head.appendChild(s);
   }
 
