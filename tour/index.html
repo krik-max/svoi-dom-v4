@@ -110,6 +110,28 @@ img{display:block;max-width:100%}
 .hint .keys kbd{font-family:var(--f-head);font-size:11px;border:1px solid var(--line);border-radius:5px;
   padding:1px 6px;color:var(--tx2);margin:0 1px}
 
+/* ── hub (витрина туров) ── */
+body.hubmode{overflow:auto;display:block;height:auto}
+body.hubmode .stage,body.hubmode .dock{display:none}
+body.hubmode .thead{position:sticky;top:0}
+body.hubmode .badge{display:none}
+.hubwrap{max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,60px) 22px 80px}
+.hubhead{margin-bottom:clamp(24px,4vw,40px)}
+.hubhead .kicker{color:var(--red);font-weight:600;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+.hubhead h1{font-family:var(--f-head);font-weight:600;font-size:clamp(30px,5vw,52px);line-height:1.04;color:var(--cream);margin:11px 0 14px;letter-spacing:-.02em}
+.hublead{font-size:clamp(15px,1.6vw,18px);color:var(--tx2);max-width:62ch;line-height:1.55}
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.hcard{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--s1);aspect-ratio:4/3;isolation:isolate}
+.hcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--d)}
+.hcard:hover img{transform:scale(1.05)}
+.hcard::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(13,14,17,.93) 3%,rgba(13,14,17,.34) 44%,transparent 72%)}
+.hcard .vlabel{position:absolute;top:13px;left:13px;z-index:3;font-size:11px;font-weight:600;color:var(--tx2);background:rgba(23,25,29,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.hcard .hc-in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px}
+.hcard .hc-in h3{font-family:var(--f-head);font-weight:600;font-size:22px;color:var(--cream);margin-bottom:3px}
+.hcard .hc-spec{font-size:13px;color:var(--tx2)}
+.hcard .hc-go{display:inline-flex;align-items:center;gap:8px;margin-top:13px;font-weight:600;font-size:13.5px;color:var(--cream);background:rgba(209,58,32,.92);padding:9px 15px;border-radius:999px;transition:.2s var(--d)}
+.hcard:hover .hc-go{background:var(--red)}
+
 @media(max-width:720px){
   .thead .ttl{display:none}
   .badge{font-size:11px;padding:5px 10px}
@@ -137,6 +159,15 @@ img{display:block;max-width:100%}
   <span class="ttl">Тур по дому</span>
   <span class="badge" title="Это 3D-визуализация проекта в стиле наших домов, а не фото готового объекта"><span class="dot"></span>Визуализация проекта</span>
 </header>
+
+<main class="hubwrap" id="hub" hidden>
+  <div class="hubhead">
+    <div class="kicker">3D-туры по домам</div>
+    <h1>Пройдите по каждому дому<br>ещё до стройки</h1>
+    <p class="hublead">Выберите проект и прогуляйтесь по комнатам: фасад, гостиная, спальни, санузел, терраса. Виды — визуализация проекта в стиле наших домов, а не фото готового объекта.</p>
+  </div>
+  <div class="hubgrid" id="hubgrid"></div>
+</main>
 
 <section class="stage" id="stage" aria-roledescription="галерея" aria-label="Тур по дому">
   <div class="slides" id="slides"></div>
@@ -255,12 +286,43 @@ img{display:block;max-width:100%}
       {f:"sdk3/s3_detail",  k:"Отделка",h:"Качество в деталях",p:"Как стыкуются деревянный планкен и тонкая тёмная рама под скатом.", t:"Отделка"}
     ]}
   };
-  var PID=(new URLSearchParams(location.search).get('p')||'showcase');
-  var P=PROJECTS[PID]||(PID='showcase',PROJECTS.showcase);
+  var CARDMETA={
+    monako:{name:"Монако", specs:"127 м² · 2 этажа · камень + дерево"},
+    pollen:{name:"Поллен", specs:"109 м² · 2 этажа · белая классика"},
+    sdk1:{name:"СДК-1",   specs:"118 м² · 2 этажа · барнхаус"},
+    sdk3:{name:"СДК-3",   specs:"106 м² · 1 этаж · барнхаус"},
+    versal:{name:"Версаль",specs:"101 м² · 1 этаж · штукатурка"},
+    leman:{name:"Леман",  specs:"95 м² · 1 этаж · штукатурка"},
+    sdk2:{name:"СДК-2",   specs:"63 м² · 1 этаж · барн"}
+  };
+  var HUBORDER=["monako","pollen","sdk1","sdk3","versal","leman","sdk2"];
+  var rawp=new URLSearchParams(location.search).get('p');
+  if(!rawp || !PROJECTS[rawp]){
+    var grid=document.getElementById('hubgrid');
+    HUBORDER.forEach(function(slug){
+      var PP=PROJECTS[slug]; if(!PP)return;
+      var m=CARDMETA[slug]||{name:slug,specs:""};
+      var a=document.createElement('a');
+      a.className='hcard'; a.href='./?p='+slug; a.setAttribute('aria-label','Открыть 3D-тур: '+m.name);
+      a.innerHTML='<img src="../images/tour/'+PP.rooms[0].f+'.jpg" alt="'+m.name+' — 3D-тур" loading="lazy">'+
+        '<span class="vlabel">Визуализация проекта</span>'+
+        '<div class="hc-in"><h3>'+m.name+'</h3><div class="hc-spec">'+m.specs+'</div>'+
+        '<span class="hc-go">▶ Пройти тур · '+PP.rooms.length+' видов</span></div>';
+      grid.appendChild(a);
+    });
+    document.body.classList.add('hubmode');
+    document.getElementById('hub').hidden=false;
+    document.title='3D-туры по домам — Свой Дом';
+    var _h=document.querySelector('.thead .ttl'); if(_h)_h.textContent='3D-туры';
+    return;
+  }
+  var PID=rawp;
+  var P=PROJECTS[PID];
   var ROOMS=P.rooms;
   document.title=P.title+" — Свой Дом";
   var _ttl=document.querySelector('.thead .ttl'); if(_ttl)_ttl.textContent=P.title;
   var _cta=document.querySelector('.tourcta'); if(_cta)_cta.href='https://krik-max.github.io/svoi-dom-kalkulyator/?src=tour-'+PID;
+  var _back=document.querySelector('.thead .back'); if(_back){_back.href='./';var _bs=_back.querySelector('span:last-child');if(_bs)_bs.textContent='Все туры';}
   var IMG=ROOMS.map(function(r){return r.f});
   // build slides
   var slidesWrap=document.getElementById('slides');
