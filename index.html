@@ -684,6 +684,28 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
   </div>
 </div></section>
 
+<!-- ЛИД-МАГНИТ: чек-лист -->
+<section class="sec tight" id="checklist"><div class="wrap">
+  <div data-anim style="border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,rgba(209,58,32,.16),rgba(30,33,38,.55));padding:clamp(28px,4.4vw,48px);display:grid;grid-template-columns:1.4fr 1fr;gap:34px;align-items:center">
+    <div>
+      <div class="kicker">Перед тем как подписать договор</div>
+      <h2 style="font-family:var(--f-head);font-weight:600;font-size:clamp(26px,3.4vw,40px);line-height:1.05;letter-spacing:-.025em;color:var(--cream);margin-top:14px;max-width:18ch">Чек-лист: как проверить подрядчика и не попасть на долгострой</h2>
+      <p class="lead" style="margin-top:16px;max-width:52ch">12 вопросов, которые стоит задать любому застройщику — нам в том числе — до первого платежа. Бесплатно, без регистрации: открываете и забираете PDF.</p>
+      <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+        <a class="cta cta-red" href="kak-proverit-podryadchika/">Открыть чек-лист <span class="ar">→</span></a>
+        <a class="cta" href="kak-proverit-podryadchika/" style="color:var(--tx);border-bottom:2px solid var(--line);padding:12px 2px;border-radius:0">Скачать PDF</a>
+      </div>
+    </div>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;color:var(--tx2)">
+      <li style="display:flex;gap:11px"><span style="color:var(--red);font-weight:700">01</span> Фикс-цена и смета в договоре</li>
+      <li style="display:flex;gap:11px"><span style="color:var(--red);font-weight:700">04</span> Сроки с неустойкой за срыв</li>
+      <li style="display:flex;gap:11px"><span style="color:var(--red);font-weight:700">06</span> Проверка юрлица и судов</li>
+      <li style="display:flex;gap:11px"><span style="color:var(--red);font-weight:700">10</span> Кто реально строит ваш дом</li>
+      <li style="font-size:13px;color:var(--tx3);margin-top:4px">…и ещё 8 пунктов внутри</li>
+    </ul>
+  </div>
+</div></section>
+
 <!-- TEAM -->
 <section class="sec tight" id="team"><div class="wrap">
   <div class="sec-head">
@@ -805,6 +827,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 .leadform input:focus{outline:none;border-color:var(--red)}
 .leadform button{flex:0 0 auto;padding:15px 26px;border-radius:999px}
 .leadform .fnote2{flex:1 1 100%;font-size:12px;color:var(--tx3);margin-top:2px;line-height:1.5}
+@media(max-width:760px){#checklist>.wrap>div{grid-template-columns:1fr!important;gap:22px!important}}
 </style>
 
 <!-- ИПОТЕКА -->
