@@ -139,13 +139,9 @@ img{display:block;max-width:100%}
 </header>
 
 <section class="stage" id="stage" aria-roledescription="галерея" aria-label="Тур по дому">
-  <div class="slide on"><img src="../images/tour/01_exterior.jpg" alt="Фасад современного дома в коттеджном посёлке на закате" fetchpriority="high"></div>
-  <div class="slide"><img src="../images/tour/02_living.jpg" alt="Гостиная-кухня с панорамным остеклением и камином" loading="lazy"></div>
-  <div class="slide"><img src="../images/tour/03_bedroom.jpg" alt="Спальня с панорамным окном и видом на посёлок" loading="lazy"></div>
-  <div class="slide"><img src="../images/tour/04_bathroom.jpg" alt="Санузел с окном в пол и отдельностоящей ванной" loading="lazy"></div>
-  <div class="slide"><img src="../images/tour/05_terrace.jpg" alt="Терраса с видом на посёлок и город на закате" loading="lazy"></div>
+  <div class="slides" id="slides"></div>
 
-  <div class="counter"><b id="cnum">01</b> / 05</div>
+  <div class="counter"><b id="cnum">01</b> / <span id="ctot">12</span></div>
 
   <button class="nav prev" id="prev" aria-label="Предыдущий вид">‹</button>
   <button class="nav next" id="next" aria-label="Следующий вид">›</button>
@@ -170,14 +166,29 @@ img{display:block;max-width:100%}
 <script>
 (function(){
   var ROOMS=[
-    {k:"Снаружи",   h:"Фасад в посёлке",      p:"Тёмный планкен, панорамное остекление и тёплый свет из окон на закате.", t:"Фасад"},
-    {k:"Первый этаж",h:"Гостиная-кухня",       p:"Единое пространство с камином, дубовый пол и панорама с видом на посёлок.", t:"Гостиная"},
-    {k:"Второй этаж",h:"Спальня",              p:"Окно в пол с видом на крыши посёлка и город на горизонте.", t:"Спальня"},
-    {k:"Второй этаж",h:"Санузел",              p:"Камень, окно в пол и отдельностоящая ванна с видом на тишину.", t:"Санузел"},
-    {k:"Снаружи",   h:"Терраса",              p:"Вечер на своей террасе: посёлок, купола города вдали и первый снег.", t:"Терраса"}
+    {f:"01_exterior",k:"Снаружи",    h:"Фасад в посёлке", p:"Тёмный планкен, панорамное остекление и тёплый свет из окон на закате.", t:"Фасад"},
+    {f:"06_entrance",k:"Первый этаж",h:"Прихожая",        p:"Входная группа: встроенный гардероб из дуба, камень на полу, мягкий свет.", t:"Прихожая"},
+    {f:"02_living",  k:"Первый этаж",h:"Гостиная-кухня",  p:"Единое пространство с камином, дубовый пол и панорама с видом на посёлок.", t:"Гостиная"},
+    {f:"08_kitchen", k:"Первый этаж",h:"Кухня",           p:"Остров без ручек, дуб и натуральный камень, встроенная техника — внимание к отделке.", t:"Кухня"},
+    {f:"07_stairs",  k:"Первый этаж",h:"Лестница",        p:"Парящие дубовые ступени, чёрный металл и окно в пол вдоль марша.", t:"Лестница"},
+    {f:"03_bedroom", k:"Второй этаж",h:"Спальня",         p:"Окно в пол с видом на крыши посёлка и город на горизонте.", t:"Спальня"},
+    {f:"10_wardrobe",k:"Второй этаж",h:"Гардеробная",     p:"Подсветка полок, зеркало и спокойная премиальная отделка.", t:"Гардероб"},
+    {f:"09_kids",    k:"Второй этаж",h:"Детская",         p:"Светлый дуб, мягкий текстиль и уютный уголок у окна во двор.", t:"Детская"},
+    {f:"04_bathroom",k:"Второй этаж",h:"Санузел",         p:"Камень, окно в пол и отдельностоящая ванна с видом на тишину.", t:"Санузел"},
+    {f:"11_office",  k:"Второй этаж",h:"Кабинет",         p:"Рабочее место у панорамного окна с видом на кромку леса.", t:"Кабинет"},
+    {f:"12_detail",  k:"Отделка",    h:"Качество в деталях",p:"Планкен, натуральный камень и тёплый дуб — как стыкуются материалы вблизи.", t:"Отделка"},
+    {f:"05_terrace", k:"Снаружи",    h:"Терраса",         p:"Вечер на своей террасе: посёлок, купола города вдали и первый снег.", t:"Терраса"}
   ];
-  var IMG=["01_exterior","02_living","03_bedroom","04_bathroom","05_terrace"];
-  var slides=[].slice.call(document.querySelectorAll('.stage .slide'));
+  var IMG=ROOMS.map(function(r){return r.f});
+  // build slides
+  var slidesWrap=document.getElementById('slides');
+  ROOMS.forEach(function(r,n){
+    var d=document.createElement('div');
+    d.className='slide'+(n===0?' on':'');
+    d.innerHTML='<img src="../images/tour/'+r.f+'.jpg" alt="'+r.h+' — визуализация проекта дома"'+(n===0?' fetchpriority="high"':' loading="lazy"')+'>';
+    slidesWrap.appendChild(d);
+  });
+  var slides=[].slice.call(slidesWrap.children);
   var cnum=document.getElementById('cnum'),ck=document.getElementById('ck'),
       ch=document.getElementById('ch'),cp=document.getElementById('cp'),cap=document.getElementById('cap');
   var dock=document.getElementById('dock');
@@ -193,6 +204,7 @@ img{display:block;max-width:100%}
     dock.appendChild(b);
   });
   var thumbs=[].slice.call(dock.children);
+  document.getElementById('ctot').textContent=('0'+ROOMS.length).slice(-2);
 
   function go(n){
     n=(n+ROOMS.length)%ROOMS.length;
