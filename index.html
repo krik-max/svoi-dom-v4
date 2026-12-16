@@ -830,6 +830,9 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 .leadform input:focus{outline:none;border-color:var(--red)}
 .leadform button{flex:0 0 auto;padding:15px 26px;border-radius:999px}
 .leadform .fnote2{flex:1 1 100%;font-size:12px;color:var(--tx3);margin-top:2px;line-height:1.5}
+.leadform .fconsent{flex:1 1 100%;display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--tx3);line-height:1.45;cursor:pointer;margin-top:2px}
+.leadform .fconsent input{flex:0 0 auto;width:17px;height:17px;margin-top:1px;accent-color:var(--red);cursor:pointer}
+.leadform .fconsent a{color:var(--tx2);text-decoration:underline}.leadform .fconsent a:hover{color:var(--red)}
 @media(max-width:760px){#checklist>.wrap>div{grid-template-columns:1fr!important;gap:22px!important}}
 </style>
 
@@ -915,10 +918,11 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
   <form class="leadform" id="leadform" data-src="главная · финальный блок" data-anim>
     <input type="text" name="name" placeholder="Как вас зовут" aria-label="Как вас зовут" autocomplete="name" required>
     <input type="tel" name="phone" placeholder="Телефон или @telegram" aria-label="Телефон или telegram" autocomplete="tel" required>
+    <label class="fconsent"><input type="checkbox" name="consent" required> Я соглашаюсь с <a href="politika-konfidencialnosti/" target="_blank" rel="noopener">политикой обработки персональных данных</a></label>
     <button type="submit" class="cta cta-red">Прислать смету в WhatsApp <span class="ar">&rarr;</span></button>
     <div class="fstatus" id="fstatus" role="status" aria-live="polite"></div>
     <div class="ftrust">Официально ООО · смета зафиксирована в договоре · оплата за принятый этап</div>
-    <div class="fnote2">Нажимая кнопку, вы соглашаетесь на обработку данных. Заявка уйдёт нам в WhatsApp &mdash; без звонков.</div>
+    <div class="fnote2">Заявка уйдёт нам в WhatsApp &mdash; без звонков.</div>
   </form>
   <div style="margin-top:22px" data-anim><a href="https://krik-max.github.io/svoi-dom-kalkulyator/?src=final" class="cta cta-line">Или рассчитать смету онлайн <span class="ar">&rarr;</span></a></div>
 </div></section>
@@ -938,7 +942,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
       <div class="cline"><span class="ci"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 9h8M8 13h8M8 17h5"/></svg></span><div><div class="cl-k">Реквизиты</div><div class="cl-v">ООО «Свой Дом» · ИНН 6952318687 · ОГРН 1206900002803</div></div></div>
     </div>
     <div class="cmap" data-anim>
-      <iframe src="https://yandex.ru/map-widget/v1/?text=Тверь%2C%20улица%20Склизкова%2C%2044&z=16" loading="lazy" title="Офис Свой Дом на карте — Тверь, ул. Склизкова, 44" allowfullscreen></iframe>
+      <iframe data-consent-src="https://yandex.ru/map-widget/v1/?text=Тверь%2C%20улица%20Склизкова%2C%2044&z=16" loading="lazy" title="Офис Свой Дом на карте — Тверь, ул. Склизкова, 44" allowfullscreen></iframe>
     </div>
   </div>
 </div></section>
@@ -955,7 +959,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
     <div><h4>Разделы</h4><a href="#raboti">Наши работы</a><a href="#otzivy">Отзывы</a><a href="#ipoteka">Ипотека</a><a href="poselok/">КП «Новая Никола»</a><a href="tour/">3D-тур</a><a href="#contacts">Контакты</a></div>
     <div><h4>Связаться</h4><a href="tel:+79322105258">+7 932 210-52-58</a><a href="https://t.me/svoidom69" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79322105258" target="_blank" rel="noopener">WhatsApp</a><a href="https://vk.com/dostupniy_dom_tver" target="_blank" rel="noopener">ВКонтакте</a></div>
   </div>
-  <div class="fbot"><span>© 2026 Свой Дом · Тверь · Москва и область</span><span>Цены «от» — ориентир для расчёта; итог фиксируем в договоре</span></div>
+  <div class="fbot"><span>© 2026 ООО «Свой Дом» · ИНН 6952318687 · Тверь</span><span><a href="politika-konfidencialnosti/" style="color:var(--tx2);text-decoration:underline">Политика конфиденциальности</a></span><span>Цены «от» — ориентир; итог фиксируем в договоре</span></div>
 </div></footer>
 
 <script>
@@ -994,6 +998,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
  f.addEventListener('submit',function(e){e.preventDefault();
   var n=(f.elements['name'].value||'').trim(),p=(f.elements['phone'].value||'').trim();
   if(!n||!p){say('Заполните, пожалуйста, имя и телефон.');return;}
+  if(f.elements['consent']&&!f.elements['consent'].checked){say('Отметьте согласие на обработку персональных данных.');return;}
   var src=f.getAttribute('data-src')||'сайт';
   var msg='Заявка с сайта ('+src+').\nИмя: '+n+'\nКонтакт: '+p+'\nСтраница: '+location.href;
   try{(window.dataLayer=window.dataLayer||[]).push({event:'lead_submit',form_src:src});}catch(_){}
@@ -1025,5 +1030,6 @@ function run(el){var end=parseInt(el.getAttribute('data-count'),10),suf=el.getAt
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target);}});},{threshold:.6});
 els.forEach(function(el){io.observe(el);});})();
 </script>
+<script src="/svoi-dom-v4/consent.js" defer></script>
 </body>
 </html>

@@ -99,6 +99,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0}
 .leadform input:focus{outline:none;border-color:var(--red)}
 .leadform button{flex:0 0 auto}
 .leadform .fnote{flex:1 1 100%;font-size:12px;color:var(--tx3);margin-top:2px;line-height:1.5}
+.leadform .fconsent{flex:1 1 100%;display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--tx3);line-height:1.45;cursor:pointer;margin-top:2px}
+.leadform .fconsent input{flex:0 0 auto;width:17px;height:17px;margin-top:1px;accent-color:var(--red);cursor:pointer}
+.leadform .fconsent a{color:var(--tx2);text-decoration:underline}.leadform .fconsent a:hover{color:var(--red)}
 .fstatus{font-size:13.5px;color:var(--red);margin-top:10px;font-weight:600;min-height:1px}
 .fstatus:empty{display:none}
 
@@ -229,8 +232,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;margin-top:72px}
     <form class="leadform" id="leadform">
       <input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name">
       <input type="tel" name="phone" placeholder="Телефон или @telegram" autocomplete="tel">
+      <label class="fconsent"><input type="checkbox" name="consent" required> Я соглашаюсь с <a href="../politika-konfidencialnosti/" target="_blank" rel="noopener">политикой обработки персональных данных</a></label>
       <button type="submit" class="cta cta-red">Проверить договор <span class="ar">→</span></button>
-      <div class="fnote">Нажимая кнопку, вы соглашаетесь на обработку контактов для ответа на заявку.</div>
+      <div class="fnote">Заявка уйдёт нам в WhatsApp для ответа. Без звонков.</div>
     </form>
     <div class="fstatus" id="fstatus" role="status" aria-live="polite"></div>
   </div>
@@ -250,6 +254,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
  f.addEventListener('submit',function(e){e.preventDefault();
   var n=(f.elements['name'].value||'').trim(),p=(f.elements['phone'].value||'').trim();
   if(!n||!p){say('Заполните, пожалуйста, имя и контакт.');return;}
+  if(f.elements['consent']&&!f.elements['consent'].checked){say('Отметьте согласие на обработку персональных данных.');return;}
   var msg='Заявка с чек-листа подрядчика.\nИмя: '+n+'\nКонтакт: '+p+'\nХочу проверку договора/сметы.\nСтраница: '+location.href;
   try{(window.dataLayer=window.dataLayer||[]).push({event:'lead_submit',form_src:'чек-лист подрядчика'});}catch(_){}
   var url='https://wa.me/79322105258?text='+encodeURIComponent(msg);
@@ -259,5 +264,6 @@ document.getElementById('yr').textContent=new Date().getFullYear();
  });
 })();
 </script>
+<script src="/svoi-dom-v4/consent.js" defer></script>
 </body>
 </html>
